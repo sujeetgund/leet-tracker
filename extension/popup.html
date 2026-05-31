@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap');
+    
+    :root {
+      --primary: #9fe870;
+      --primary-fg: #0e0f0c;
+      --bg: #e8ebe6;
+      --card: #ffffff;
+      --ink: #0e0f0c;
+      --mute: #868685;
+      --border: #c5edab;
+      --radius: 24px;
+    }
+
+    body {
+      width: 340px;
+      margin: 0;
+      padding: 16px;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    
+    .hidden { display: none !important; }
+    
+    .card {
+      background: var(--card);
+      padding: 24px;
+      border-radius: var(--radius);
+      box-shadow: 0 12px 48px rgba(0,0,0,0.05);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #f3f4f1;
+    }
+
+    .logo-icon {
+      background: var(--primary);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-fg);
+    }
+
+    .logo-text {
+      font-weight: 900;
+      font-size: 20px;
+      letter-spacing: -0.04em;
+    }
+    
+    h1 {
+      font-size: 24px;
+      margin: 0 0 8px 0;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      color: var(--mute);
+      font-size: 14px;
+      margin: 0 0 24px 0;
+      line-height: 1.5;
+    }
+    
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px 16px;
+      border: 1px solid var(--ink);
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-family: inherit;
+      font-size: 16px;
+      background: var(--card);
+      transition: all 0.2s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(159,232,112,0.3);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px 24px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      border: none;
+      border-radius: 24px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.2s, transform 0.1s;
+    }
+    
+    button:hover { background: #cdffad; }
+    button:active { transform: scale(0.98); }
+    
+    button.secondary {
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid transparent;
+    }
+    button.secondary:hover {
+      background: #d8dbd5;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      background: var(--bg);
+      padding: 12px;
+      border-radius: 16px;
+    }
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--ink);
+      text-transform: uppercase;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .user-info {
+      flex: 1;
+      overflow: hidden;
+    }
+    .user-name {
+      font-weight: 800;
+      font-size: 16px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .user-email {
+      color: var(--mute);
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo-container">
+      <div class="logo-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"></path><path d="M9 13a4.5 4.5 0 0 0 3-4"></path><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"></path><path d="M3.477 10.896a4 4 0 0 1 .585-.396"></path><path d="M6 18a4 4 0 0 1-1.967-.516"></path><path d="M12 13h4"></path><path d="M12 18h6a2 2 0 0 1 2 2v1"></path><path d="M12 8h8"></path><path d="M16 8V5a2 2 0 0 1 2-2"></path><circle cx="16" cy="13" r=".5"></circle><circle cx="18" cy="3" r=".5"></circle><circle cx="20" cy="21" r=".5"></circle><circle cx="20" cy="8" r=".5"></circle></svg>
+      </div>
+      <div class="logo-text">LeetTracker</div>
+    </div>
+
+    <div id="setup-view" class="hidden">
+      <h1>Link Extension</h1>
+      <p>Paste your API key from your LeetTracker settings page to link this extension.</p>
+      <div id="setup-error" class="hidden" style="color: #ef4444; font-size: 14px; font-weight: 600; margin-bottom: 16px; padding: 12px; background: #fef2f2; border-radius: 12px;"></div>
+      <input type="password" id="api-key-input" placeholder="Paste your API key" />
+      <button id="save-key-btn">Link Account</button>
+    </div>
+    
+    <div id="account-view" class="hidden">
+      <h1>You're Linked!</h1>
+      <p style="margin-bottom: 16px;">Open any LeetCode problem page to log your solution using the floating button.</p>
+      
+      <div class="user-profile" id="user-profile-container">
+        <div class="user-avatar" id="user-avatar">?</div>
+        <div class="user-info">
+          <div class="user-name" id="user-name">Loading...</div>
+          <div class="user-email" id="user-email">Verifying key...</div>
+        </div>
+      </div>
+
+      <button id="unlink-btn" class="secondary">Unlink Account</button>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>

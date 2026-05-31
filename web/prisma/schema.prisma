@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  image     String?
+  apiKey    String   @unique @default(cuid())
+  createdAt DateTime @default(now())
+  solves    Solve[]
+}
+
+model Solve {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  title     String
+  url       String
+  note      String?
+  solvedAt  DateTime @default(now())
+  reviewDue DateTime
+  reviewed  Boolean  @default(false)
+  topics    String[] @default([])
+  code      String?
+
+  @@index([userId])
+}
